@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBE | Social Media Follower Analytics</title>
+<style>
+:root{--purple:#892890;--deep:#54205b;--gold:#d4af37;--gold-dark:#8a680b;--bg:#f4f5f7;--white:#fff;--ink:#202332;--muted:#687080;--line:#e5e7ed;--green:#087d58;--red:#be3653;--radius:14px;--shadow:0 3px 16px #30213807}*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d4af3788;outline-offset:2px}button{border:0}button:disabled{opacity:.5;cursor:not-allowed}header{background:linear-gradient(110deg,#702077,var(--purple));color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #54205b22}.header-inner{max-width:1580px;margin:auto;display:flex;align-items:center;gap:24px;padding:16px 30px}.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}.mark{width:42px;height:42px;border:1px solid #e8cf76;border-radius:11px;display:grid;place-items:center;color:#f3d979;font-weight:800;font-size:14px;letter-spacing:-.5px}.brand strong{display:block;font-size:16px;letter-spacing:.1px}.brand small{color:#ead8ec;font-size:11px}nav{display:flex;gap:6px}nav button{background:transparent;color:#f2e7f3;border-radius:8px;padding:10px 16px;white-space:nowrap;font-weight:600;position:relative}nav button.active{background:#ffffff19;color:white}nav button.active:after{content:'';position:absolute;bottom:3px;left:16px;right:16px;height:3px;background:var(--gold);border-radius:3px}.local{font-size:11px;color:#f2e4f4;display:flex;align-items:center;gap:6px;white-space:nowrap}.local:before{content:'';width:7px;height:7px;border-radius:50%;background:#e1c66a}main{max-width:1580px;margin:auto;padding:28px 30px 50px}.view[hidden]{display:none}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}.eyebrow{color:var(--purple);font-size:11px;letter-spacing:1.7px;font-weight:800;text-transform:uppercase;margin:0 0 5px}h1{font-size:29px;line-height:1.15;margin:0 0 8px;letter-spacing:-.7px}h2{font-size:17px;margin:0;letter-spacing:-.2px}h3{margin:0;font-size:14px}p{margin:0}.muted{color:var(--muted)}.small{font-size:12px}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border:1px solid transparent;border-radius:8px;font-weight:650;line-height:1.4;white-space:nowrap}.primary{background:var(--purple);color:white}.primary:hover{background:#76207e}.secondary{background:white;color:var(--purple);border-color:#d9c4dd}.secondary:hover{background:#faf3fb}.neutral{background:white;border-color:var(--line);color:var(--ink)}.neutral:hover{background:#f6f6f8}.gold{background:var(--gold);color:#30230b}.gold:hover{background:#e0bf51}.danger{color:var(--red)}.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.entry-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}.entry-main{display:grid;gap:16px}.date-row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label,.control label{font-size:12px;font-weight:650;color:#4a4d5a}input,select{background:white;border:1px solid #d9dce5;border-radius:8px;padding:10px 12px;min-width:0;color:var(--ink);height:42px}input:focus,select:focus{border-color:var(--purple);outline:none;box-shadow:0 0 0 3px #89289016}.date-row input{min-width:190px}.date-msg{margin-top:10px;font-size:12px;color:var(--muted)}.date-msg.error{color:var(--red)}.date-msg.ok{color:var(--green)}.date-msg.legacy{color:var(--gold-dark)}.form-section{padding:18px 20px}.section-head{display:flex;align-items:center;gap:9px;margin-bottom:16px}.section-head .dot{width:9px;height:9px;border-radius:3px;background:var(--purple)}.section-head .small{margin-left:auto}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.number{font-variant-numeric:tabular-nums;text-align:right;font-size:16px;font-weight:600;width:100%}.number.invalid{border-color:var(--red);background:#fff6f8}.entry-side{display:grid;gap:14px;position:sticky;top:94px}.summary{border-top:4px solid var(--gold)}.metric-label{font-size:12px;color:var(--muted);font-weight:650}.big{font-size:32px;font-weight:800;letter-spacing:-1.1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:4px 0}.rule{height:1px;background:var(--line);margin:16px 0}.delta{font-weight:750;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}.flat{color:var(--muted)}.summary .delta{font-size:23px}.mini-note{background:#faf7ed;border:1px solid #eee1b8;border-radius:9px;padding:12px;font-size:12px;color:#705716;margin-top:16px}.side-actions{display:grid;gap:9px}.progress-track{height:6px;background:#ebe7ee;border-radius:20px;overflow:hidden;margin:10px 0}.progress-fill{height:100%;background:var(--gold);transition:width .2s}.notice{border:1px solid #ecdcb0;background:#fffaf0;border-radius:9px;padding:11px 14px;color:#705716;font-size:12px;margin-bottom:16px}.notice[hidden]{display:none}.toolbar{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.control{display:grid;gap:5px;min-width:155px}.toolbar .actions{margin-left:auto}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kpi{min-height:142px;border-top:3px solid var(--purple);padding:17px 18px}.kpi:nth-child(2){border-top-color:var(--gold)}.kpi .big{font-size:28px;line-height:1.22;margin:9px 0}.kpi .channel-name{font-size:22px;line-height:1.15}.chart-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:18px}.chart-card{min-width:0}.chart-head{margin-bottom:15px}.chart-wrap{height:320px;position:relative}.chart-wrap canvas{max-width:100%;max-height:100%}.fallback{display:none;width:100%;height:100%;overflow:auto}.fallback svg{display:block;width:100%;height:100%;min-height:275px}.matrix{padding:0;overflow:hidden}.matrix-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;flex-wrap:wrap}.table-scroll{overflow:auto;max-height:560px;border-top:1px solid var(--line)}table{border-collapse:separate;border-spacing:0;min-width:1900px;width:100%;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:11px 12px;text-align:right;border-bottom:1px solid #edf0f3;white-space:nowrap;vertical-align:middle}th{position:sticky;top:0;background:#f6f1f7;color:#59325f;z-index:2;font-weight:750}th:first-child,td:first-child{position:sticky;left:0;text-align:left;box-shadow:2px 0 5px #00000009}th:first-child{z-index:3}td:first-child{background:#fff;z-index:1}tr.selected td{background:#fcf6fd}tr.selected td:first-child{background:#f8eef9}td.highlight,th.highlight{background:#fff8e0!important}td .cell-delta{display:block;font-size:10px;margin-top:3px;font-weight:650}td .cell-delta span{display:inline-block;padding:1px 6px;border-radius:20px;background:#f0f1f4}td .positive span{background:#e8f6ef}td .negative span{background:#fce9ee}.legacy-tag{display:block;color:var(--gold-dark);font-size:10px}.table-actions{display:flex;gap:6px;justify-content:flex-end}.icon-btn{border:1px solid var(--line);background:white;padding:5px 9px;border-radius:6px;color:var(--purple);font-size:11px}.icon-btn.danger{color:var(--red)}.empty{text-align:center;padding:40px;color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;max-width:400px;background:#2c2031;color:white;padding:13px 18px;border-radius:10px;box-shadow:0 6px 24px #0003;z-index:30;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.foot{margin-top:22px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.storage-warning{padding:10px 14px;background:#ffe7e9;color:#9b2538;font-size:12px}.storage-warning[hidden]{display:none} @media(max-width:1080px){.entry-layout{grid-template-columns:minmax(0,1fr) 280px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}.local{display:none}}@media(max-width:700px){.header-inner{padding:12px 15px;flex-wrap:wrap;gap:10px}.brand{min-width:0}.brand strong{font-size:14px}nav{width:100%;justify-content:stretch}nav button{flex:1;padding:9px 7px;font-size:12px}main{padding:20px 13px 35px}h1{font-size:24px}.entry-layout{grid-template-columns:1fr}.entry-side{position:static}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.matrix{padding:0}.kpis{gap:9px}.kpi{min-height:135px;padding:13px}.kpi .big{font-size:23px}.kpi .channel-name{font-size:19px}.toolbar .actions{margin-left:0}.toolbar .control{flex:1;min-width:135px}.chart-wrap{height:300px}.heading{align-items:flex-start}.date-row .field{flex:1}.date-row input{min-width:0;width:100%}.date-row{gap:10px}.chart-card{padding:12px}.matrix-head{padding:14px}.toast{left:12px;right:12px;bottom:12px}.entry-side .side-actions .btn{white-space:normal}}
+
+/* One row per channel on every screen size. */
+#channel-fields { display:block; padding:0; overflow:hidden }
+.channel-group { margin:0 }
+.channel-heading, .count-row {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(96px,20%) minmax(108px,26%);
+  align-items:center; gap:16px; padding:12px 20px;
+}
+.channel-heading { background:#f7f2f8; color:var(--deep); border-block:1px solid #e8dde9 }
+.channel-heading h2 { font-size:14px; margin:0 }
+.channel-heading span { text-align:right; font-size:11px; font-weight:650 }
+.channel-list { list-style:none; padding:0; margin:0 }
+.count-row + .count-row { border-top:1px solid var(--line) }
+.count-row label { font-weight:600; font-size:14px }
+.prior-count, .count-row input { text-align:right; font-variant-numeric:tabular-nums }
+.prior-count { color:var(--muted); font-size:13px }
+.count-row input { width:100%; min-width:0 }
+@media(max-width:540px) {
+  .channel-heading, .count-row { grid-template-columns:minmax(0,1fr) 88px; gap:4px 10px; padding:10px 12px }
+  .channel-heading .prior-title { display:none }
+  .count-row .prior-count { grid-column:1; grid-row:2; text-align:left; font-size:11px }
+  .prior-count::before { content:"Previous: " }
+  .count-row input { grid-column:2; grid-row:1 / 3; padding-inline:6px }
+}
+[hidden], body:not(.editor) #reset-data, body:not(.editor) #import-json, body:not(.editor) .matrix tr > :last-child {display:none!important}
+dialog { border:1px solid var(--line); padding:26px; border-radius:16px; width:min(380px,94vw); color:var(--ink) }
+dialog::backdrop {background:#28122e77} dialog label {display:grid;gap:5px;margin:16px 0;font-weight:600} #login-error {color:var(--red)}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="brand"><div class="mark" aria-hidden="true">CBE</div><div><strong>Social Media Intelligence</strong><small>Commercial Bank of Ethiopia · Follower tracking</small></div></div><nav aria-label="Main navigation"><button id="nav-entry">Follower Data Entry</button><button id="nav-dashboard" class="active" aria-current="page">Analytics Dashboard</button><button id="logout" hidden>Sign out · Biniam</button></nav><div class="local" id="storage-status">Local storage enabled</div></div></header>
+<div id="storage-warning" class="storage-warning" hidden>Browser storage is unavailable. Changes are kept in this tab only; export a backup before closing.</div>
+<dialog id="login" aria-labelledby="login-title"><form id="login-form">
+<h2 id="login-title">Follower Data Entry</h2><p class="muted">Sign in to manage follower snapshots.</p>
+<label>Username<input name="username" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<p id="login-error" role="alert"></p><div class="actions"><button class="btn primary">Sign in</button>
+<button type="button" class="btn neutral" id="cancel-login">Cancel</button></div></form></dialog><main>
+<section hidden id="entry-view" class="view" aria-labelledby="entry-title"><div class="heading"><div><p class="eyebrow">Weekly reporting</p><h1 id="entry-title">Saturday follower entry</h1><p class="muted">Record the latest follower counts across all 13 official channels.</p></div><button class="btn secondary" id="view-dashboard">View analytics →</button></div>
+<form id="entry-form" novalidate><div class="entry-layout"><div class="entry-main"><div class="card"><div class="section-head"><span class="dot"></span><h2>Reporting date</h2><span class="small muted" id="entry-mode">New snapshot</span></div><div class="date-row"><div class="field"><label for="entry-date">Snapshot date</label><input type="date" id="entry-date" required></div><button class="btn neutral" type="button" id="snap-date">Use upcoming Saturday</button><button class="btn neutral" type="button" id="copy-prev">Copy previous counts</button></div><p id="date-msg" class="date-msg" aria-live="polite"></p></div><div id="channel-fields" class="card"></div></div>
+<aside class="entry-side"><div class="card summary"><p class="metric-label">Live total followers</p><div id="live-total" class="big">0</div><p class="small muted" id="filled-label">0 of 13 channels completed</p><div class="progress-track"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div><div class="rule"></div><p class="metric-label">Net change vs. previous snapshot</p><div id="live-delta" class="delta flat">—</div><p class="small muted" id="live-base">Complete all channels for a comparison.</p><div class="mini-note">New records must be dated Saturday. Historical sample dates are retained as provided.</div></div><div class="card side-actions"><button class="btn primary" id="save-entry" type="submit" value="save">Save follower entry</button><button class="btn gold" id="save-dashboard" type="submit" value="dashboard">Save &amp; Go to Dashboard →</button><button class="btn neutral" type="button" id="clear-entry">Clear / new entry</button><p class="small muted" id="form-message" aria-live="polite">Enter a non-negative whole number for each channel.</p></div></aside></div></form></section>
+<section id="dashboard-view" class="view" aria-labelledby="dashboard-title"><div class="heading"><div><p class="eyebrow">Weekly reporting</p><h1 id="dashboard-title">Follower analytics</h1><p class="muted" id="dashboard-subtitle">Track follower growth and compare recorded snapshots.</p></div><button id="add-entry" class="btn primary">+ Add Saturday Entry</button></div><div class="notice" id="legacy-notice" hidden>Imported sample dates are historical non-Saturday snapshots. Changes are measured against the previous available record, which may not be exactly seven days earlier.</div>
+<div class="toolbar"><div class="control"><label for="snapshot-select">Reporting snapshot</label><select id="snapshot-select"></select></div><div class="control"><label for="channel-select">Channel focus</label><select id="channel-select"><option value="all">All channels</option></select></div><div class="actions"><button class="btn neutral" id="export-csv">Export CSV ↓</button><button class="btn neutral" id="export-json">Export JSON ↓</button><button class="btn neutral" id="import-json">Import JSON ↑</button><input id="import-file" type="file" accept="application/json,.json" hidden><button class="btn neutral danger" id="reset-data">Reset Sample Data</button></div></div>
+<div class="kpis"><div class="card kpi"><p class="metric-label">Total combined followers</p><div class="big" id="kpi-total">—</div><p class="small muted" id="kpi-date">No snapshot</p></div><div class="card kpi"><p class="metric-label">Net follower gain / loss</p><div class="big flat" id="kpi-delta">—</div><p class="small muted" id="kpi-delta-sub">Previous snapshot comparison</p></div><div class="card kpi"><p class="metric-label">Top growing channel · net gain</p><div class="big channel-name" id="kpi-top">—</div><p class="small" id="kpi-top-sub">No comparison</p><p class="small muted" id="kpi-top-pct"></p></div><div class="card kpi"><p class="metric-label">Recorded snapshots</p><div class="big" id="kpi-count">0</div><p class="small muted" id="kpi-count-sub">No data</p></div></div>
+<div class="chart-grid"><div class="card chart-card"><div class="chart-head"><h2>Follower growth trend</h2><p class="small muted" id="trend-note">Combined followers over time</p></div><div class="chart-wrap"><canvas id="trend-chart" role="img" aria-label="Follower growth trend"></canvas><div id="trend-fallback" class="fallback"></div></div></div><div class="card chart-card"><div class="chart-head"><h2>Channel net change</h2><p class="small muted" id="delta-note">Selected snapshot vs. previous record</p></div><div class="chart-wrap"><canvas id="delta-chart" role="img" aria-label="Follower change per channel"></canvas><div id="delta-fallback" class="fallback"></div></div></div></div>
+<div class="card matrix"><div class="matrix-head"><div><h2>Full follower data matrix</h2><p class="small muted">All 13 channels · change badges compare each date with the preceding recorded snapshot.</p></div><span class="small muted" id="matrix-count"></span></div><div class="table-scroll" id="table-scroll"><table id="matrix-table"><thead id="matrix-head"></thead><tbody id="matrix-body"></tbody></table><div class="empty" id="empty-table" hidden>No snapshots yet. Add a Saturday entry to begin.</div></div></div></section>
+<div class="foot"><span>CBE · Social media follower reporting</span><span>Combined followers are channel totals, not deduplicated people. Data stays in this browser. Local sign-in is not server-side security.</span></div></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" async></script>
+<script>
+'use strict';
+const CHANNELS=['Amharic FB','Afan Oromo FB','CBE Noor FB','Twitter','LinkedIn','Telegram-Main','Telegram-Noor','Youtube','Instagram','Tiktok','Telegram OR','Facebook TG','TelegramChat'];
+const GROUPS=[['Facebook channels',[0,1,2,11]],['Telegram channels',[5,6,10,12]],['Professional & public networks',[3,4]],['Video & visual platforms',[7,8,9]]];
+const SAMPLE=[
+['2026-06-26',1060900,404953,216852,52310,131113,210068,10394,58528,18272,60114,2722,89498,13608],
+['2026-06-30',1060900,404953,217178,52347,131113,210329,10415,58738,18342,60114,2721,89551,13564],
+['2026-07-03',1070095,410250,217434,52381,136263,210793,10481,58918,18399,64140,2724,89602,13580],
+['2026-07-10',1073599,411649,218019,52451,136616,211900,10509,59538,18530,66100,2711,89853,13513],
+['2026-07-17',1077332,413308,218795,52502,136971,212105,10442,60776,18610,67213,2704,90154,13502],
+['2026-07-24',1079582,415627,219654,52528,137300,212308,10398,61426,18664,67717,2695,90266,13396],
+['2026-07-31',1080834,416972,220161,52656,137570,211567,10371,61800,18833,67839,2704,90348,13308]];
+const KEY='cbe.follower.snapshots.v1', MAX=Math.floor(Number.MAX_SAFE_INTEGER/CHANNELS.length), $=id=>document.getElementById(id), fmt=new Intl.NumberFormat('en-US'), pctfmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+const signed=n=>n>0?'+'+fmt.format(n):n<0?'−'+fmt.format(Math.abs(n)):'0';
+const signClass=n=>n>0?'positive':n<0?'negative':'flat';
+const pct=(n,b)=>b>0?(n/b)*100:null;
+const signedPct=n=>n===null?'n/a':(n>0?'+':n<0?'−':'')+pctfmt.format(Math.abs(n))+'%';
+const total=r=>r.values.reduce((a,b)=>a+b,0);
+const sortRows=rows=>[...rows].sort((a,b)=>a.date.localeCompare(b.date));
+const samples=()=>SAMPLE.map(([date,...values])=>({date,values,legacy:true}));
+const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+const saturday=d=>validDate(d)&&new Date(d+'T00:00:00Z').getUTCDay()===6;
+function localISO(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function upcoming(d){let x=new Date((validDate(d)?d:localISO())+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+(6-x.getUTCDay()+7)%7);return x.toISOString().slice(0,10);}
+function dateLabel(d){return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));}
+function validateRows(data){if(!Array.isArray(data))throw Error('Expected an array of snapshots.');const seen=new Set();return sortRows(data.map(r=>{if(!r||!validDate(r.date)||seen.has(r.date)||!Array.isArray(r.values)||r.values.length!==13||!r.values.every(v=>Number.isSafeInteger(v)&&v>=0&&v<=MAX))throw Error('Invalid date, duplicate date, or follower count in backup.');const legacy=!saturday(r.date)&&SAMPLE.some(s=>s[0]===r.date);if(!saturday(r.date)&&!legacy)throw Error('Non-Saturday dates are allowed only for the supplied historical dates.');seen.add(r.date);return {date:r.date,values:[...r.values],legacy};}));}
+let storageOK=true, records=[], selectedDate='', view='', charts={}, toastTimer, dirty=false, entryDate='', storageVersion=null, corruptStorage=false;
+function storageFailure(){storageOK=false;$('storage-warning').hidden=false;$('storage-status').textContent='Session only';}
+function persist(){try{const raw=JSON.stringify(records);localStorage.setItem(KEY,raw);storageVersion=raw;corruptStorage=false;if(!storageOK){storageOK=true;$('storage-warning').hidden=true;$('storage-status').textContent='Local storage enabled';}return true;}catch{storageFailure();return false;}}
+function load(){let raw;try{raw=localStorage.getItem(KEY);storageVersion=raw;if(raw===null){records=samples();persist();}else records=validateRows(JSON.parse(raw));}catch(e){records=samples();storageFailure();corruptStorage=typeof raw==='string';if(corruptStorage){$('storage-warning').textContent='Saved data is invalid. Sample data is shown. The existing saved data will not be replaced without confirmation.';}toast('Saved data could not be read. Sample data loaded in memory.');}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3500);}
+function previous(date){return records.filter(r=>r.date<date).at(-1);}
+function current(date){return records.find(r=>r.date===date);}
+function newDate(){return upcoming(localISO());}
+function makeFields() {
+  for (const [name, indices] of GROUPS) {
+    const section = document.createElement('section');
+    const rows = indices.map(i => `
+      <li class="count-row">
+        <label for="count-${i}">${CHANNELS[i]}</label>
+        <span id="prior-${i}" class="prior-count">—</span>
+        <input class="number" id="count-${i}" type="text" inputmode="numeric"
+          autocomplete="off" placeholder="0" aria-label="${CHANNELS[i]} follower count" required>
+      </li>`).join('');
+    section.className = 'channel-group';
+    section.innerHTML = `<div class="channel-heading"><h2>${name}</h2>
+      <span class="prior-title">Previous count</span><span>Follower count</span></div>
+      <ul class="channel-list" aria-label="${name}">${rows}</ul>`;
+    $('channel-fields').append(section);
+  }
+  CHANNELS.forEach((name, i) => {
+    const input = $('count-' + i);
+    input.addEventListener('input', event => {
+      if (!['insertFromPaste','insertFromDrop'].includes(event.inputType) && event.inputType && /^[\d,]+$/.test(input.value) && !String(event.data??'').includes(',')) {
+        const pos=input.selectionStart, before=input.value.slice(0,pos).replace(/,/g,'').length;
+        input.value=input.value.replace(/,/g,'');input.setSelectionRange(before,before);
+      }
+      const count = valueOf(input);
+      if (count !== null) {
+        const digitsAfter = input.value.slice(input.selectionStart).replace(/,/g, '').length;
+        input.value = fmt.format(count);
+        let cursor = input.value.length;
+        for (let n = 0; cursor > 0 && n < digitsAfter; ) {
+          if (input.value[--cursor] !== ',') n++;
+        }
+        input.setSelectionRange(cursor, cursor);
+      }
+      dirty = true;
+      preview();
+    });
+    $('channel-select').add(new Option(name, String(i)));
+  });
+}
+function valueOf(el){const text=el.value.trim();if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text))return null;const n=Number(text.replace(/,/g,''));return Number.isSafeInteger(n)&&n>=0&&n<=MAX?n:null;}
+function readValues(){return CHANNELS.map((_,i)=>valueOf($('count-'+i)));}
+function dateAllowed(d){return saturday(d)||!!(current(d)&&current(d).legacy);}
+function setEntry(date,fill=true){entryDate=date;$('entry-date').value=date;const r=fill?current(date):null;CHANNELS.forEach((_,i)=>{$('count-'+i).value=r?fmt.format(r.values[i]):'';});dirty=false;$('form-message').textContent='Enter a non-negative whole number for each channel.';preview();}
+function preview(){const d=$('entry-date').value,r=current(d),p=previous(d),vals=readValues(),n=vals.filter(v=>v!==null).length,t=vals.reduce((a,b)=>a+(b??0),0);$('entry-mode').textContent=r?'Editing saved snapshot':'New snapshot';const msg=$('date-msg');msg.className='date-msg';if(!validDate(d)){msg.textContent='Select a valid reporting date.';msg.classList.add('error');}else if(r?.legacy){msg.textContent='Historical non-Saturday record · updates are permitted for this imported date only.';msg.classList.add('legacy');}else if(!saturday(d)){msg.textContent='New entries must be Saturday. Use the upcoming Saturday helper.';msg.classList.add('error');}else{msg.textContent=r?'Saturday snapshot already exists. Saving will update it.':'Valid Saturday reporting date.';msg.classList.add('ok');}$('live-total').textContent=fmt.format(t);$('filled-label').textContent=`${n} of 13 channels completed`;$('progress-fill').style.width=(n/13*100)+'%';CHANNELS.forEach((_,i)=>{$('prior-'+i).textContent=p?fmt.format(p.values[i]):'—';let e=$('count-'+i);e.classList.toggle('invalid',e.value.trim()!==''&&vals[i]===null);e.setAttribute('aria-invalid',String(e.value.trim()!==''&&vals[i]===null));});const delta=$('live-delta');delta.className='delta flat';delta.textContent='—';$('live-base').textContent=p?`Baseline: ${dateLabel(p.date)}${n<13?' · complete all counts':''}`:'No earlier recorded snapshot.';if(n===13&&p&&dateAllowed(d)){const change=t-total(p);delta.textContent=signed(change);delta.className='delta '+signClass(change);$('live-base').textContent=`${signedPct(pct(change,total(p)))} vs. ${dateLabel(p.date)}`;}$('save-entry').disabled=!dateAllowed(d)||n!==13;$('save-dashboard').disabled=$('save-entry').disabled;$('copy-prev').disabled=!p||!validDate(d);}
+function switchView(next){if(next==='entry'&&!editor){requestLogin();return false;}if(next===view)return true;if(view==='entry'&&dirty&&!confirm('Leave this entry? Unsaved changes will remain in the entry form.'))return false;view=next;for(const k of ['entry','dashboard']){$(k+'-view').hidden=k!==next;$('nav-'+k).classList.toggle('active',k===next);if(k===next)$('nav-'+k).setAttribute('aria-current','page');else $('nav-'+k).removeAttribute('aria-current');}if(next==='dashboard')renderDashboard();window.scrollTo(0,0);return true;}
+function openEntry(d){if(!editor){requestLogin(d);return;}if(dirty&&!confirm('Replace the unsaved entry?'))return;setEntry(d);switchView('entry');}
+async function save(e){e.preventDefault();if(!editor||committing)return;const date=$('entry-date').value,values=readValues();if(!dateAllowed(date)||values.some(v=>v===null)){preview();return;}const existing=current(date);const next=sortRows([...records.filter(r=>r.date!==date),{date,values,legacy:!!existing?.legacy}]);if(!await commit(next))return;const stored=hosted||storageOK;dirty=false;selectedDate=date;preview();$('form-message').textContent=stored?'Snapshot saved successfully.':'Snapshot saved in memory only. Export a backup.';toast(stored?(existing?'Snapshot updated.':'Snapshot added.'):'Snapshot saved in memory only. Export a backup.');if(e.submitter?.value==='dashboard')switchView('dashboard');}
+function renderDashboard(){const r=current(selectedDate)||records.at(-1);selectedDate=r?.date||'';const p=r?previous(r.date):null,delta=r&&p?total(r)-total(p):null,focus=$('channel-select').value;const selector=$('snapshot-select');selector.replaceChildren();if(!records.length)selector.add(new Option('No snapshots',''));else [...records].reverse().forEach(x=>selector.add(new Option(dateLabel(x.date)+(x.legacy?' · historical':''),x.date)));selector.value=selectedDate;selector.disabled=!records.length;$('legacy-notice').hidden=!records.some(x=>x.legacy);$('dashboard-subtitle').textContent=r?`${dateLabel(r.date)}${p?' compared with '+dateLabel(p.date):' · first recorded snapshot'}`:'Track follower growth and compare recorded snapshots.';$('kpi-total').textContent=r?fmt.format(total(r)):'—';$('kpi-date').textContent=r?dateLabel(r.date):'No snapshot';$('kpi-delta').textContent=delta===null?'—':signed(delta);$('kpi-delta').className='big '+(delta===null?'flat':signClass(delta));$('kpi-delta-sub').textContent=p?`${signedPct(pct(delta,total(p)))} vs. ${dateLabel(p.date)}`:'No earlier snapshot';$('kpi-count').textContent=fmt.format(records.length);$('kpi-count-sub').textContent=records.length?`${dateLabel(records[0].date)} – ${dateLabel(records.at(-1).date)}`:'No data';$('kpi-top').textContent='—';$('kpi-top-sub').textContent='No comparison';$('kpi-top-sub').className='small muted';$('kpi-top-pct').textContent='';if(r&&p){const ranks=r.values.map((v,i)=>({i,d:v-p.values[i],rate:pct(v-p.values[i],p.values[i])}));const best=[...ranks].sort((a,b)=>b.d-a.d)[0];const bestPct=ranks.filter(x=>x.rate!==null&&x.rate>0).sort((a,b)=>b.rate-a.rate)[0];$('kpi-top').textContent=best.d>0?CHANNELS[best.i]:'No positive gain';$('kpi-top-sub').textContent=best.d>0?`${signed(best.d)} · ${signedPct(best.rate)}`:'All channels flat or declining';$('kpi-top-sub').className='small '+(best.d>0?'positive':'flat');$('kpi-top-pct').textContent=bestPct?`Fastest %: ${CHANNELS[bestPct.i]} (${signedPct(bestPct.rate)})`:'No positive percentage growth';}renderTable(focus);renderCharts(r,p,focus);}
+function badge(n){return n===null?'':`<span class="cell-delta ${signClass(n)}"><span>${signed(n)}</span></span>`;}
+function renderTable(focus){$('matrix-head').innerHTML='<tr><th scope="col">Snapshot date</th><th scope="col">Combined total</th>'+CHANNELS.map((c,i)=>`<th scope="col" class="${focus===String(i)?'highlight':''}">${c}</th>`).join('')+'<th scope="col">Actions</th></tr>';$('matrix-body').innerHTML=[...records].reverse().map(r=>{const p=previous(r.date);return `<tr class="${r.date===selectedDate?'selected':''}"><td><strong>${r.date}</strong>${r.legacy?'<span class="legacy-tag">Historical</span>':''}</td><td><strong>${fmt.format(total(r))}</strong>${badge(p?total(r)-total(p):null)}</td>${r.values.map((v,i)=>`<td class="${focus===String(i)?'highlight':''}">${fmt.format(v)}${badge(p?v-p.values[i]:null)}</td>`).join('')}<td><div class="table-actions"><button class="icon-btn" data-edit="${r.date}">Edit</button><button class="icon-btn danger" data-delete="${r.date}">Delete</button></div></td></tr>`;}).join('');$('matrix-table').hidden=!records.length;$('empty-table').hidden=!!records.length;$('matrix-count').textContent=`${records.length} record${records.length===1?'':'s'}`;}
+const COLORS=['#892890','#d4af37','#176b87','#d96d42','#37875a','#6356a8','#c64479','#b38b24','#267d91','#8d4e42','#667d38','#a14e9c','#708092'];
+function compact(n){return Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n);}
+function renderCharts(r,p,focus){for(const c of Object.values(charts))c.destroy();charts={};const subset=r?records.filter(x=>x.date<=r.date):[],idx=focus==='all'?null:Number(focus),labels=subset.map(x=>dateLabel(x.date)),series=subset.map(x=>idx===null?total(x):x.values[idx]);const indices=idx===null?CHANNELS.map((_,i)=>i):[idx];const bars=r&&p?indices.map(i=>({name:CHANNELS[i],value:r.values[i]-p.values[i]})):[];$('trend-note').textContent=(idx===null?'Combined followers':CHANNELS[idx])+(r?' through '+dateLabel(r.date):' · no records');$('delta-note').textContent=p?`${dateLabel(r.date)} vs. ${dateLabel(p.date)} · ${idx===null?'all channels':CHANNELS[idx]}`:'An earlier snapshot is needed for comparison.';const available=typeof window.Chart==='function';for(const name of ['trend','delta']){$(name+'-chart').style.display=available?'block':'none';$(name+'-fallback').style.display=available?'none':'block';}if(available){try{const common={responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmt.format(ctx.parsed.y??ctx.parsed.x)}}}};charts.trend=new Chart($('trend-chart'),{type:'line',data:{labels,datasets:[{label:idx===null?'Combined followers':CHANNELS[idx],data:series,borderColor:'#892890',backgroundColor:'#89289016',pointBackgroundColor:'#d4af37',pointBorderColor:'#892890',pointRadius:4,borderWidth:2.6,tension:.25,fill:true}]},options:{...common,scales:{x:{grid:{display:false},ticks:{maxTicksLimit:7,maxRotation:30}},y:{ticks:{callback:compact},grid:{color:'#edf0f3'}}}}});charts.delta=new Chart($('delta-chart'),{type:'bar',data:{labels:bars.map(b=>b.name),datasets:[{data:bars.map(b=>b.value),backgroundColor:bars.map(b=>b.value>0?'#168660':b.value<0?'#c74a66':'#a6a7b0'),borderRadius:4,maxBarThickness:23}]},options:{...common,indexAxis:'y',plugins:{...common.plugins,tooltip:{callbacks:{label:ctx=>signed(ctx.parsed.x)}}},scales:{x:{ticks:{callback:compact},grid:{color:'#edf0f3'}},y:{grid:{display:false},ticks:{font:{size:10},autoSkip:false}}}}});return;}catch(error){for(const c of Object.values(charts))c.destroy();charts={};for(const name of ['trend','delta']){$(name+'-chart').style.display='none';$(name+'-fallback').style.display='block';}}}drawFallback('trend',labels,series);drawFallback('delta',bars.map(b=>b.name),bars.map(b=>b.value));}
+// Offline SVG charts keep the single-file application usable without CDN access.
+function drawFallback(kind,labels,values){const host=$(kind+'-fallback');if(!values.length){host.innerHTML='<div class="empty">Not enough data to display this chart.</div>';return;}const w=650,h=320,parts=[];const add=s=>parts.push(s);const txt=(x,y,t,anchor='start',size=11,color='#687080')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${color}" font-family="Arial,sans-serif">${t}</text>`;if(kind==='trend'){const l=68,rt=18,top=15,b=52,W=w-l-rt,H=h-top-b,min=Math.min(...values),max=Math.max(...values),pad=Math.max((max-min)*.12,1),lo=Math.max(0,min-pad),hi=max+pad;const X=i=>l+(values.length===1?W/2:i*W/(values.length-1)),Y=v=>top+H-(v-lo)/(hi-lo)*H;for(let j=0;j<=4;j++){let y=top+j*H/4;add(`<path d="M${l} ${y} H${w-rt}" stroke="#e8e9ef"/>`);add(txt(l-8,y+4,compact(Math.round(hi-j*(hi-lo)/4)),'end'));}let pts=values.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');if(values.length>1){add(`<polygon points="${X(0)},${top+H} ${pts} ${X(values.length-1)},${top+H}" fill="#89289012"/>`);add(`<polyline points="${pts}" fill="none" stroke="#892890" stroke-width="2.7" stroke-linejoin="round"/>`);}values.forEach((v,i)=>{add(`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#d4af37" stroke="#892890"><title>${labels[i]}: ${fmt.format(v)}</title></circle>`);if(i===0||i===values.length-1||i%Math.max(1,Math.ceil(values.length/6))===0)add(txt(X(i),h-25,labels[i].replace(/ \d{4}$/,''),'middle',10));});}else{const l=125,rt=62,top=8,b=24,W=w-l-rt,H=h-top-b,lo=Math.min(0,...values),hi=Math.max(0,...values),span=hi-lo||1,X=v=>hi===lo?l+W/2:l+(v-lo)/span*W,zero=X(0),step=H/values.length;add(`<path d="M${zero} ${top} V${h-b}" stroke="#a9a8b3"/>`);values.forEach((v,i)=>{const y=top+i*step+step/2,bw=Math.abs(X(v)-zero),bh=Math.min(19,step*.68);add(txt(l-8,y+4,labels[i],'end',11));add(`<rect x="${Math.min(X(v),zero)}" y="${y-bh/2}" width="${Math.max(bw,1)}" height="${bh}" rx="2" fill="${v>0?'#168660':v<0?'#c74a66':'#a6a7b0'}"><title>${labels[i]}: ${signed(v)}</title></rect>`);add(txt(v<0?X(v)-5:X(v)+5,y+4,compact(v),v<0?'end':'start',10));});}host.innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${kind==='trend'?'Follower trend':'Channel net changes'}">${parts.join('')}</svg>`;}
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportCSV(){const headers=['Date',...CHANNELS,'Total Followers','Net Change','Record Type'];const lines=records.map(r=>{const p=previous(r.date);return [r.date,...r.values,total(r),p?total(r)-total(p):'',r.legacy?'Historical':'Saturday'].join(',');});download('cbe_followers_'+localISO()+'.csv','\uFEFF'+[headers.join(','),...lines].join('\r\n'),'text/csv;charset=utf-8');toast('CSV export created.');}
+function exportJSON(){download('cbe_followers_'+localISO()+'.json',JSON.stringify({version:1,channels:CHANNELS,records},null,2),'application/json');toast('JSON backup created.');}
+async function importJSON(file){if(!editor)return;try{const raw=JSON.parse(await file.text());if(raw?.channels&&JSON.stringify(raw.channels)!==JSON.stringify(CHANNELS))throw Error('Channel names or order do not match.');const incoming=validateRows(Array.isArray(raw)?raw:raw?.records);if(!confirm(`Replace all current records with ${incoming.length} imported snapshots? Export a backup first if needed.`))return;if(!await commit(incoming))return;selectedDate='';setEntry(newDate());renderDashboard();toast('JSON backup imported.');}catch(e){toast('Import failed: '+e.message);}finally{$('import-file').value='';}}
+
+const hosted = false;
+let editor = false, authorization = '', revision = '', committing = false, pendingEntry = null;
+function requestLogin(date=null) {
+  pendingEntry=date;
+  if ($('login').open) return;
+  $('login-error').textContent = '';
+  $('login-form').reset();
+  $('login').showModal();
+  $('login-form').elements.username.focus();
+}
+function setEditor(value) {
+  editor = value;
+  document.body.classList.toggle('editor', value);
+  $('logout').hidden = !value;
+  if (!value) authorization = '';
+}
+$('cancel-login').onclick = () => $('login').close();
+$('login').addEventListener('close', () => $('login-form').reset());
+$('login-form').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = form.elements.username.value.trim(), password = form.elements.password.value;
+  try {
+    const token = 'Basic ' + btoa(unescape(encodeURIComponent(name + ':' + password)));
+    const ok = hosted ? (await fetch('/api/editor', {headers:{Authorization:token}})).ok :
+      name.toLowerCase() === 'biniam' && await localPasswordMatches(password);
+    if (!$('login').open) return;
+    if (!ok) { $('login-error').textContent='Incorrect username or password.'; return; }
+    if (hosted) authorization = token;
+    setEditor(true);
+    const target=pendingEntry;pendingEntry=null;
+    $('login').close();
+    if(target!==null)openEntry(target);else switchView('entry');
+  } catch { $('login-error').textContent='Sign-in is unavailable. Please try again.'; }
+};
+$('logout').onclick = () => {
+  if (dirty && !confirm('Sign out and discard unsaved counts?')) return;
+  setEditor(false); setEntry(newDate()); switchView('dashboard'); renderDashboard();
+};
+async function localPasswordMatches(password) {
+  // Local-only access gate; credentials are inspectable in a standalone HTML file.
+  if (!globalThis.crypto?.subtle) return password === '123456';
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+  return Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,'0')).join('') === '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
+}
+async function commit(next) {
+  if (!editor || committing) return false;
+  if (!hosted) {
+    if(corruptStorage && !confirm('The saved data is unreadable. Replace it with the current records? Cancel to keep the original.'))return false;
+    try{if(localStorage.getItem(KEY)!==storageVersion){toast('Saved data changed in another tab. Export any unsaved work and reload before editing.');return false;}}catch{}
+    records=next; persist(); return true;
+  }
+  committing=true;
+  try {
+    const res=await fetch('/api/records',{method:'PUT',headers:{Authorization:authorization,
+      'Content-Type':'application/json','If-Match':revision},body:JSON.stringify(next)});
+    if (!res.ok) throw Error(res.status===409?'Another edit was saved. Reload before retrying.':'Save failed. Please retry.');
+    revision=(await res.json()).revision; records=next; return true;
+  } catch (error) { toast(error.message); return false; }
+  finally { committing=false; }
+}
+async function start() {
+  makeFields();
+  if (hosted) {
+    $('storage-status').textContent='Shared dashboard';
+    try {
+      const res=await fetch('/api/records',{cache:'no-store'});
+      if (!res.ok) throw Error();
+      const data=await res.json();
+      records=data.records===null?samples():validateRows(data.records);
+      revision=data.revision;
+    } catch {
+      $('storage-warning').hidden=false;
+      $('storage-warning').textContent='Shared records could not be loaded. Reload to retry.';
+    }
+  } else load();
+  setEntry(newDate());switchView('dashboard');
+}
+start();
+$('entry-date').addEventListener('change',()=>{const d=$('entry-date').value;if(d===entryDate){preview();return;}if(dirty&&!confirm('Change date and discard unsaved follower counts?')){$('entry-date').value=entryDate;preview();return;}setEntry(d);});
+$('snap-date').addEventListener('click',()=>{const d=upcoming($('entry-date').value);$('entry-date').value=d;$('entry-date').dispatchEvent(new Event('change'));});
+$('copy-prev').addEventListener('click',()=>{const p=previous($('entry-date').value);if(!p)return;CHANNELS.forEach((_,i)=>{$('count-'+i).value=fmt.format(p.values[i]);});dirty=true;preview();toast('Previous counts copied. Update each channel as needed.');});
+$('entry-form').addEventListener('submit',save);$('clear-entry').addEventListener('click',()=>{if(!dirty||confirm('Clear the unsaved entry?')){setEntry(newDate(),false);}});
+$('nav-entry').addEventListener('click',()=>switchView('entry'));$('nav-dashboard').addEventListener('click',()=>switchView('dashboard'));$('view-dashboard').addEventListener('click',()=>switchView('dashboard'));$('add-entry').addEventListener('click',()=>openEntry(newDate()));
+$('snapshot-select').addEventListener('change',()=>{selectedDate=$('snapshot-select').value;renderDashboard();});$('channel-select').addEventListener('change',renderDashboard);
+$('matrix-body').addEventListener('click',async e=>{if(!editor)return;const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)openEntry(edit.dataset.edit);if(del&&confirm('Delete the snapshot for '+del.dataset.delete+'? This cannot be undone unless you have a backup.')){const d=del.dataset.delete;if(!await commit(records.filter(r=>r.date!==d)))return;if(selectedDate===d)selectedDate='';if($('entry-date').value===d)setEntry(newDate());renderDashboard();toast('Snapshot deleted.');}});
+$('export-csv').addEventListener('click',exportCSV);$('export-json').addEventListener('click',exportJSON);$('import-json').addEventListener('click',()=>$('import-file').click());$('import-file').addEventListener('change',e=>{if(e.target.files[0])importJSON(e.target.files[0]);});
+$('reset-data').addEventListener('click',async()=>{if(!editor)return;if(confirm('Reset to the seven original sample snapshots? All added or edited records will be replaced. Export a backup first if needed.')){if(!await commit(samples()))return;selectedDate='';setEntry(newDate());renderDashboard();toast('Original sample data restored.');}});
+window.addEventListener('load',()=>{if(view==='dashboard')renderDashboard();});
+window.addEventListener('storage',event=>{if(hosted||!(event.key===KEY||event.key===null))return;if(dirty){toast('Records changed in another tab. Reload before saving.');return;}load();if(view==='dashboard')renderDashboard();else setEntry(entryDate);});
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+</script>
+</body></html>
